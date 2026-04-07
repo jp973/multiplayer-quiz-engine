@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Quiz Room Live Demo</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="page-header">
+      <h1>Real-Time Quiz Flow Demo</h1>
+      <p>Two clients side-by-side for join, start match, questions, and answers.</p>
+    </header>
+
+    <section class="controls">
+      <div class="field">
+        <label for="baseUrl">Base URL</label>
+        <input id="baseUrl" type="text" value="http://localhost:8787" />
+      </div>
+      <div class="field">
+        <label for="roomId">Room ID (UUID)</label>
+        <input id="roomId" type="text" placeholder="room uuid" />
+      </div>
+      <div class="field hint">
+        <span>Tip: Use your existing Postman flow to create room + get tokens.</span>
+      </div>
+    </section>
+
+    <main class="single">
+      <section class="client" data-client="host">
+        <header>
+          <h2>Client</h2>
+          <div class="status" id="hostStatus">Disconnected</div>
+        </header>
+
+        <div class="info-grid">
+          <div class="info-card">
+            <span class="label">Match ID</span>
+            <span class="value mono" id="matchId">-</span>
+          </div>
+          <div class="info-card">
+            <span class="label">Status</span>
+            <span class="value" id="matchStatus">Waiting</span>
+          </div>
+          <div class="info-card">
+            <span class="label">Question</span>
+            <span class="value" id="questionCounter">-</span>
+          </div>
+          <div class="info-card">
+            <span class="label">Time Remaining</span>
+            <span class="value" id="timeRemaining">-</span>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="hostToken">Access Token</label>
+          <textarea id="hostToken" rows="3" placeholder="Bearer token"></textarea>
+        </div>
+
+        <div class="actions">
+          <button id="hostConnect">Connect</button>
+          <button id="hostJoin">Send Join</button>
+        </div>
+
+        <div class="match-controls">
+          <h3>Start Match</h3>
+          <div class="field">
+            <label for="hostQuestionCount">Question Count</label>
+            <input id="hostQuestionCount" type="number" min="1" value="3" />
+          </div>
+          <div class="field">
+            <label for="hostDifficulty">Difficulty</label>
+            <input id="hostDifficulty" type="text" value="easy" />
+          </div>
+          <div class="field">
+            <label for="hostCategory">Category</label>
+            <input id="hostCategory" type="text" value="general" />
+          </div>
+          <button id="hostStartMatch">Start Match</button>
+        </div>
+
+        <div class="question-panel">
+          <h3>Current Question</h3>
+          <div class="question-meta" id="hostQuestionMeta">Waiting...</div>
+          <div class="question-text" id="hostQuestionText">-</div>
+          <div class="countdown">
+            <span class="label">Time Left</span>
+            <span class="value" id="hostCountdown">-</span>
+          </div>
+          <ul class="options" id="hostOptions"></ul>
+          <div class="field inline">
+          <label for="hostSelectedIndex">Selected Index</label>
+          <input id="hostSelectedIndex" type="number" min="0" value="" readonly />
+          </div>
+          <button id="hostSubmitAnswer">Submit Answer</button>
+        </div>
+
+        <div class="log">
+          <h3>Events</h3>
+          <pre id="hostLog"></pre>
+        </div>
+
+        <div class="leaderboard">
+          <h3>Leaderboard</h3>
+          <div id="leaderboardBody" class="leaderboard-body">No data yet.</div>
+        </div>
+      </section>
+    </main>
+
+    <script src="./app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,46 @@
+﻿[
+  {
+    "results": [
+      {
+        "name": "id"
+      },
+      {
+        "name": "email"
+      },
+      {
+        "name": "password"
+      },
+      {
+        "name": "avatar_url"
+      },
+      {
+        "name": "created_at"
+      },
+      {
+        "name": "updated_at"
+      },
+      {
+        "name": "uuid"
+      },
+      {
+        "name": "username"
+      },
+      {
+        "name": "total_score"
+      },
+      {
+        "name": "total_games"
+      },
+      {
+        "name": "global_rank"
+      },
+      {
+        "name": "role"
+      }
+    ],
+    "success": true,
+    "meta": {
+      "duration": 1
+    }
+  }
+]

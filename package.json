@@ -1,0 +1,49 @@
+{
+    "name": "cloudflare-workers-crud",
+    "version": "1.0.0",
+    "description": "User CRUD API built with Cloudflare Workers, D1, and R2",
+    "main": "src/index.ts",
+    "scripts": {
+        "dev": "wrangler dev",
+        "deploy": "wrangler deploy",
+        "db:create": "wrangler d1 create users-database",
+        "db:migrate:local": "wrangler d1 migrations apply users-database --local",
+        "db:migrate:prod": "wrangler d1 migrations apply users-database --remote",
+        "db:query:local": "wrangler d1 execute users-database --local",
+        "db:query:prod": "wrangler d1 execute users-database --remote",
+        "r2:create": "wrangler r2 bucket create user-avatars",
+        "r2:list": "wrangler r2 object list user-avatars",
+        "type-check": "tsc --noEmit",
+        "test": "vitest",
+        "prepare": "husky",
+        "format": "prettier --write .",
+        "format:check": "prettier --check .",
+        "build": "npm run type-check"
+    },
+    "keywords": [
+        "cloudflare",
+        "workers",
+        "crud",
+        "d1",
+        "r2",
+        "api"
+    ],
+    "author": "",
+    "license": "ISC",
+    "dependencies": {
+        "@hono/swagger-ui": "^0.5.3",
+        "@scalar/hono-api-reference": "^0.9.40",
+        "@tsndr/cloudflare-worker-jwt": "^3.2.1",
+        "hono": "^4.12.4",
+        "zod": "^3.22.4"
+    },
+    "devDependencies": {
+        "@cloudflare/workers-types": "^4.20240129.0",
+        "@hono/zod-validator": "^0.2.1",
+        "husky": "^9.1.7",
+        "prettier": "^3.8.1",
+        "typescript": "^5.3.3",
+        "vitest": "^1.2.0",
+        "wrangler": "^4.64.0"
+    }
+}
